@@ -3,6 +3,8 @@ using Dapper;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddHostedService<QueueListenerService>();
+
 var app = builder.Build();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
